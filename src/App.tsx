@@ -72,6 +72,7 @@ import { PreviewPane } from './components/PreviewPane';
 import { AssistiveStudio } from './components/AssistiveStudio';
 import { VideoStudio } from './components/VideoStudio';
 import { AiSettingsModal } from './components/AiSettingsModal';
+import { DisclaimerModal } from './components/DisclaimerSection';
 import { ReportExportModal } from './components/ReportExportModal';
 import { buildSampleCourse } from './data/sampleCourse';
 
@@ -120,6 +121,7 @@ export default function App() {
   const [aiConfig, setAiConfig] = useState<AiConfig>(loadAiConfig);
   const [showAiModal, setShowAiModal] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
+  const [showDisclaimerModal, setShowDisclaimerModal] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const [copiedHtml, setCopiedHtml] = useState(false);
   const [copiedLmsHtml, setCopiedLmsHtml] = useState(false);
@@ -1649,6 +1651,33 @@ export default function App() {
         )}
       </main>
 
+      <footer
+        style={{
+          borderTop: '1px solid var(--border)',
+          padding: '12px 24px',
+          fontSize: '0.78rem',
+          color: 'var(--text-muted)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 10,
+          background: 'var(--surface)',
+        }}
+      >
+        <span>
+          AccessEd runs 100% locally in your browser (unless optional external AI is enabled).
+          Automated checks do not constitute legal certification—always verify before publishing.
+        </span>
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm"
+          onClick={() => setShowDisclaimerModal(true)}
+        >
+          Disclaimer &amp; Privacy
+        </button>
+      </footer>
+
       {showAiModal && (
         <AiSettingsModal
           config={aiConfig}
@@ -1663,6 +1692,10 @@ export default function App() {
           onClose={() => setShowReportModal(false)}
           onDownloaded={(msg) => setStatusMessage(msg)}
         />
+      )}
+
+      {showDisclaimerModal && (
+        <DisclaimerModal onClose={() => setShowDisclaimerModal(false)} />
       )}
     </div>
   );

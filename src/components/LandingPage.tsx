@@ -14,6 +14,7 @@ import {
   Sparkles,
   Wand2,
 } from 'lucide-react';
+import { DisclaimerPanel } from './DisclaimerSection';
 
 interface LandingPageProps {
   onStartCourseStudio: () => void;
@@ -254,6 +255,7 @@ export function LandingPage({
             </div>
           </div>
         </div>
+        <DisclaimerPanel />
       </section>
     </div>
   );
