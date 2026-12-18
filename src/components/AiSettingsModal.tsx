@@ -126,7 +126,7 @@ export function AiSettingsModal({ config, onSave, onClose }: AiSettingsModalProp
                 <div className="field-group">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                     <label htmlFor="ai-key">API Key</label>
-                    {provider === 'gemini' && (
+                    {provider === 'gemini' ? (
                       <a
                         href="https://aistudio.google.com/apikey"
                         target="_blank"
@@ -143,6 +143,23 @@ export function AiSettingsModal({ config, onSave, onClose }: AiSettingsModalProp
                         Get a free Gemini API key in 30s
                         <ExternalLink size={12} aria-hidden="true" />
                       </a>
+                    ) : (
+                      <a
+                        href="https://platform.openai.com/api-keys"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
+                          color: 'var(--accent)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
+                        }}
+                      >
+                        Get an OpenAI API key
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>
                     )}
                   </div>
                   <input
@@ -154,6 +171,13 @@ export function AiSettingsModal({ config, onSave, onClose }: AiSettingsModalProp
                     placeholder={provider === 'gemini' ? 'AIza...' : 'sk-...'}
                     autoComplete="off"
                   />
+                  {provider === 'openai' && (
+                    <span className="field-hint">
+                      Open <strong>platform.openai.com/api-keys</strong> &rarr; click{' '}
+                      <strong>Create new secret key</strong> &rarr; paste the <code>sk-...</code>{' '}
+                      key above. (Requires OpenAI API billing credits; separate from ChatGPT Plus.)
+                    </span>
+                  )}
                 </div>
 
                 <div className="field-group">
@@ -181,6 +205,10 @@ export function AiSettingsModal({ config, onSave, onClose }: AiSettingsModalProp
                       onChange={(e) => setBaseUrl(e.target.value)}
                       placeholder="https://api.openai.com/v1"
                     />
+                    <span className="field-hint">
+                      Leave as <code>https://api.openai.com/v1</code> for OpenAI, or enter an
+                      institutional / local OpenAI-compatible endpoint (e.g. Ollama or LM Studio).
+                    </span>
                   </div>
                 )}
 

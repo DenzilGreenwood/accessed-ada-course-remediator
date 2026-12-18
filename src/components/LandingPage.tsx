@@ -10,7 +10,6 @@ import {
   Film,
   Keyboard,
   Lock,
-  ShieldCheck,
   Sparkles,
   Wand2,
 } from 'lucide-react';
@@ -32,7 +31,7 @@ export function LandingPage({
       {/* Hero */}
       <section className="landing-hero" aria-labelledby="landing-hero-title">
         <div className="hero-badge">
-          <ShieldCheck size={15} aria-hidden="true" />
+          <img src="/favicon.ico" alt="" width={16} height={16} aria-hidden="true" style={{ objectFit: 'contain' }} />
           ADA Title II &amp; WCAG 2.1 Level AA for Education
         </div>
         <h2 id="landing-hero-title" className="landing-title">

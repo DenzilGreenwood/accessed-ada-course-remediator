@@ -5,7 +5,6 @@ import {
   FileArchive,
   FileCheck2,
   Film,
-  ShieldCheck,
   Sparkles,
   Upload,
 } from 'lucide-react';
@@ -91,7 +90,7 @@ export function ImportView({ onCourseLoaded, onOpenVideoStudio }: ImportViewProp
     <div className="import-shell">
       <section className="hero-card" aria-labelledby="hero-heading">
         <div className="hero-badge">
-          <ShieldCheck size={15} aria-hidden="true" />
+          <img src="/favicon.ico" alt="" width={16} height={16} aria-hidden="true" style={{ objectFit: 'contain' }} />
           ADA Title II &amp; WCAG 2.1 Level AA
         </div>
         <h2 id="hero-heading" className="hero-title">
@@ -270,7 +269,7 @@ export function ImportView({ onCourseLoaded, onOpenVideoStudio }: ImportViewProp
 
       <div className="feature-grid" aria-label="Key capabilities">
         <article className="feature-card">
-          <ShieldCheck size={20} color="#0f766e" aria-hidden="true" />
+          <img src="/favicon.ico" alt="" width={20} height={20} aria-hidden="true" style={{ objectFit: 'contain', flexShrink: 0 }} />
           <h3>15+ WCAG 2.1 AA Rules</h3>
           <p>
             Audits color contrast, heading hierarchy, fake headings, data table headers,

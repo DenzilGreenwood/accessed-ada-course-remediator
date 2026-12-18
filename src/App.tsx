@@ -19,7 +19,6 @@ import {
   Paperclip,
   RotateCcw,
   Save,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Wand2,
@@ -739,7 +738,7 @@ export default function App() {
               aria-label="AccessEd Home"
             >
               <div className="brand-mark" aria-hidden="true">
-                <ShieldCheck size={22} />
+                <img src="/favicon.ico" alt="" width={30} height={30} style={{ objectFit: 'contain' }} />
               </div>
               <div>
                 <h1 className="brand-title">AccessEd</h1>
